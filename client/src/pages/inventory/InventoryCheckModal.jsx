@@ -29,16 +29,13 @@ const InventoryCheckModal = ({ open, onClose, onSuccess, item = null }) => {
       actualQuantity: qty,
       unit: item.unit || "cái",
       minQuantity: item.minQuantity ?? 5,
-      notes: "",
     });
   }, [open, item, form]);
 
   if (!item) return null;
 
   const currentQuantity = item.quantity ?? 0;
-  const initialQuantity = item.initialQuantity ?? currentQuantity;
   const diff = currentActual - currentQuantity;
-  const initialDiff = currentActual - initialQuantity;
   const stockHistory = [...(item.stockHistory || [])]
     .sort((a, b) => new Date(b.performedAt) - new Date(a.performedAt))
     .slice(0, 30);
@@ -50,7 +47,6 @@ const InventoryCheckModal = ({ open, onClose, onSuccess, item = null }) => {
         actualQuantity: values.actualQuantity,
         unit: values.unit.trim(),
         minQuantity: Number(values.minQuantity),
-        notes: values.notes ? values.notes.trim() : item.notes,
       });
       message.success(`Đã cập nhật kiểm kê cho "${item.name}"`);
       await onSuccess?.();
@@ -114,9 +110,6 @@ const InventoryCheckModal = ({ open, onClose, onSuccess, item = null }) => {
           {item.location && (
             <div style={{ fontSize: 12, color: "#666" }}>📍 {item.location}</div>
           )}
-          <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>
-            Số lượng ban đầu: <strong>{initialQuantity} {item.unit || "cái"}</strong>
-          </div>
           <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>
             Số lượng hiện tại: <strong style={{ color: "#1890ff" }}>{currentQuantity} {item.unit || "cái"}</strong>
           </div>
@@ -186,21 +179,6 @@ const InventoryCheckModal = ({ open, onClose, onSuccess, item = null }) => {
           )}
         </div>
 
-        <Alert
-          type={initialDiff === 0 ? "success" : "info"}
-          showIcon
-          message={initialDiff === 0
-            ? "Số lượng thực tế khớp với số lượng ban đầu."
-            : `So với số lượng ban đầu: ${initialDiff > 0 ? "thừa" : "thiếu"} ${Math.abs(initialDiff)}.`}
-          style={{ marginBottom: 16 }}
-        />
-
-        <Form.Item label="Ghi chú khi kiểm kê (Tùy chọn)" name="notes">
-          <Input.TextArea
-            rows={2}
-            placeholder="Ghi chú thêm nếu có..."
-          />
-        </Form.Item>
       </Form>
 
       <Divider className="inventory-history-divider" orientation="left" plain>Lịch sử sử dụng & kiểm kê</Divider>

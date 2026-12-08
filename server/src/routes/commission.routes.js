@@ -31,7 +31,6 @@ router.get(
 router.delete(
   "/my/month",
   authenticate,
-  requirePermission("commission.delete"),
   deleteMyCommissionsByMonth,
 );
 
@@ -79,7 +78,7 @@ router.put(
   updateCommission,
 );
 
-router.patch("/:id/bill-collected", authenticate, requirePermission("commission.update"), toggleBillCollected);
+router.patch("/:id/bill-collected", authenticate, toggleBillCollected);
 
 // =====================================================
 // DELETE ONE
@@ -88,7 +87,6 @@ router.patch("/:id/bill-collected", authenticate, requirePermission("commission.
 router.delete(
   "/:id",
   authenticate,
-  requirePermission("commission.delete"),
   deleteCommission,
 );
 

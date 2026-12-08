@@ -410,7 +410,7 @@ const EmployeeDetail = ({ user, onBack }) => {
         >
           {coverImage ? (
             <>
-              <img
+              {coverImage.includes("/video/upload/") ? <video src={coverImage} autoPlay muted loop playsInline className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${coverPosition.x}% ${coverPosition.y}%`, transform: `scale(${coverZoom})` }} /> : <img
                 src={coverImage}
                 alt={`Ảnh bìa ${
                   user?.fullName || ""
@@ -428,7 +428,7 @@ const EmployeeDetail = ({ user, onBack }) => {
                   transform: `scale(${coverZoom})`,
                   transformOrigin: "center",
                 }}
-              />
+              />}
 
               {/* OVERLAY */}
 

@@ -55,22 +55,6 @@ const resetMonthlyInventoryBaselines = async () => {
   return baselineMonth;
 };
 
-const createSelectedMonthSnapshots = async (month, currentMonth) => {
-  // A future month starts with the latest live balance. Past months must never
-  // be fabricated: if there is no snapshot, that month has no inventory data.
-  if (month <= currentMonth) return;
-  const items = await InventoryItem.find({ "monthlyBalances.month": { $ne: month } })
-    .select("_id quantity")
-    .lean();
-  if (!items.length) return;
-  await InventoryItem.bulkWrite(items.map((item) => ({
-    updateOne: {
-      filter: { _id: item._id },
-      update: { $push: { monthlyBalances: { month, initialQuantity: item.quantity, currentQuantity: item.quantity } } },
-    },
-  })));
-};
-
 const uploadToCloudinary = async (fileBuffer, folder = "yakiuo-erp/inventory") => {
   if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY) {
     return null;
@@ -121,7 +105,6 @@ const getInventory = async (req, res) => {
       return res.status(400).json({ success: false, message: "Tháng kiểm kê không hợp lệ" });
     }
     const displayMonth = checkedMonth || currentMonth;
-    await createSelectedMonthSnapshots(displayMonth, currentMonth);
 
     const query = {};
 
@@ -145,7 +128,7 @@ const getInventory = async (req, res) => {
 
     // A month only shows items that actually have a snapshot for that month.
     // Thus switching to a month before inventory was created returns no data.
-    if (checkedMonth) {
+    if (checkedMonth && displayMonth <= currentMonth) {
       query["monthlyBalances.month"] = displayMonth;
     }
 
@@ -226,8 +209,14 @@ const getInventory = async (req, res) => {
 
     const items = rawItems.map((item) => {
       const balance = item.monthlyBalances?.find((entry) => entry.month === displayMonth);
+      const previous = (item.monthlyBalances || [])
+        .filter((entry) => entry.month < displayMonth)
+        .sort((a, b) => b.month.localeCompare(a.month))[0];
+      if (displayMonth > currentMonth) {
+        return { ...item, initialQuantity: item.quantity, quantity: item.quantity };
+      }
       return balance
-        ? { ...item, initialQuantity: balance.initialQuantity, quantity: balance.currentQuantity }
+        ? { ...item, initialQuantity: previous?.currentQuantity ?? balance.initialQuantity, quantity: balance.currentQuantity }
         : item;
     });
 

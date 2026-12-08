@@ -26,7 +26,8 @@ const uploadImage = async (req, res) => {
       const uploadStream = cloudinary.uploader.upload_stream(
         {
           folder: `yakiuo-erp/${imageType}s`,
-          resource_type: "image",
+          resource_type: req.file.mimetype.startsWith("video/") ? "video" : "image",
+          ...(req.file.mimetype.startsWith("video/") ? { format: "mp4" } : {}),
         },
         (error, result) => {
           if (error) {

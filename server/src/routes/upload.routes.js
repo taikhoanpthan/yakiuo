@@ -14,6 +14,7 @@ router.post(
 );
 
 router.post("/cfs-image", authenticate, upload.single("image"), uploadCfsImage);
+router.post("/cover", authenticate, upload.uploadCover.single("image"), uploadImage);
 router.post("/cfs-video", authenticate, upload.uploadVideo.single("video"), uploadCfsVideo);
 
 module.exports = router;

@@ -119,6 +119,8 @@ const Profile = () => {
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [showAvatarUrlModal, setShowAvatarUrlModal] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState("");
+  const [showCoverUrlModal, setShowCoverUrlModal] = useState(false);
+  const [coverUrl, setCoverUrl] = useState("");
   const [showShowcaseUrlModal, setShowShowcaseUrlModal] = useState(false);
   const [showcaseImageUrl, setShowcaseImageUrl] = useState("");
   const [showcaseIndex, setShowcaseIndex] = useState(0);
@@ -278,12 +280,12 @@ const Profile = () => {
 
   const handleUploadCover = async ({ file, onSuccess, onError }) => {
     try {
-      if (!file.type?.startsWith("image/")) {
-        throw new Error("Chỉ được upload file hình ảnh");
+      if (!file.type?.startsWith("image/") && !["video/mp4", "video/quicktime", "video/webm"].includes(file.type)) {
+        throw new Error("Chỉ hỗ trợ ảnh hoặc video MP4, MOV, WebM");
       }
 
-      if (file.size > 10 * 1024 * 1024) {
-        throw new Error("Ảnh không được vượt quá 10MB");
+      if (file.size > 30 * 1024 * 1024) {
+        throw new Error("Tệp không được vượt quá 30MB");
       }
 
       setUploadingCover(true);
@@ -292,7 +294,7 @@ const Profile = () => {
       formData.append("image", file);
       formData.append("type", "cover");
 
-      const response = await api.post("/upload/image", formData);
+      const response = await api.post("/upload/cover", formData);
       const coverImage = response?.data?.data?.coverImage;
 
       if (!coverImage) {
@@ -310,6 +312,24 @@ const Profile = () => {
           "Không thể cập nhật ảnh bìa",
       );
       onError?.(error);
+    } finally {
+      setUploadingCover(false);
+    }
+  };
+
+  const handleSaveCoverUrl = async () => {
+    try {
+      const parsed = new URL(coverUrl.trim());
+      if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Chỉ hỗ trợ link http hoặc https");
+      setUploadingCover(true);
+      const response = await updateMyProfile({ coverImage: parsed.href });
+      if (!response?.data?.user) throw new Error("Không nhận được thông tin hồ sơ");
+      syncUser(response.data.user);
+      setShowCoverUrlModal(false);
+      setCoverUrl("");
+      message.success("Đã cập nhật ảnh bìa từ link");
+    } catch (error) {
+      message.error(error.response?.data?.message || error.message || "Không thể cập nhật ảnh bìa");
     } finally {
       setUploadingCover(false);
     }
@@ -626,7 +646,7 @@ const Profile = () => {
             <div className="yakiuo-cover-overlay" />
 
             {user?.coverImage && (
-              <img
+              user.coverImage.includes("/video/upload/") ? <video src={user.coverImage} className="yakiuo-cover-image" autoPlay muted loop playsInline style={{ objectPosition: `${user?.coverPosition?.x ?? 50}% ${user?.coverPosition?.y ?? 50}%`, transform: `scale(${user?.coverZoom ?? 1})` }} /> : <img
                 src={user.coverImage}
                 alt="Ảnh bìa"
                 className="yakiuo-cover-image"
@@ -640,7 +660,7 @@ const Profile = () => {
 
             <Upload
               showUploadList={false}
-              accept="image/png,image/jpeg,image/webp"
+              accept="image/*,video/mp4,video/quicktime,video/webm,.mov"
               customRequest={handleUploadCover}
             >
               <Button
@@ -651,6 +671,8 @@ const Profile = () => {
                 Đổi ảnh bìa
               </Button>
             </Upload>
+
+            <Button className="yakiuo-cover-url" icon={<LinkOutlined />} onClick={() => setShowCoverUrlModal(true)} aria-label="Dán link ảnh bìa">Link</Button>
 
             {user?.coverImage && (
               <Button
@@ -1260,6 +1282,11 @@ const Profile = () => {
         />
       </Modal>
 
+      <Modal title="Dán link ảnh bìa" open={showCoverUrlModal} onCancel={() => setShowCoverUrlModal(false)} onOk={handleSaveCoverUrl} okText="Lưu ảnh" cancelText="Hủy" confirmLoading={uploadingCover} centered destroyOnHidden>
+        <p className="mb-3 text-sm text-slate-500">Dán đường dẫn trực tiếp đến ảnh hoặc GIF (http hoặc https).</p>
+        <Input autoFocus value={coverUrl} onChange={(event) => setCoverUrl(event.target.value)} onPressEnter={handleSaveCoverUrl} prefix={<LinkOutlined />} placeholder="https://example.com/anh-bia.jpg" maxLength={2048} />
+      </Modal>
+
       <Modal
         title="Dán link ảnh đại diện"
         open={showAvatarUrlModal}
@@ -1345,7 +1372,7 @@ const Profile = () => {
         <div className="yakiuo-image-adjust-content">
           {imageAdjustTarget === "cover" ? (
             <div className="relative h-40 overflow-hidden rounded-xl bg-slate-200">
-              <img
+              {user?.coverImage?.includes("/video/upload/") ? <video src={user.coverImage} autoPlay muted loop playsInline className="h-full w-full object-cover" /> : <img
                 src={user?.coverImage}
                 alt="Xem trước ảnh bìa"
                 className="h-full w-full object-cover"
@@ -1354,7 +1381,7 @@ const Profile = () => {
                   transform: getImageTransform(imagePosition, imageZoom),
                   transformOrigin: "center",
                 }}
-              />
+              />}
             </div>
           ) : (
             <div className="flex justify-center">

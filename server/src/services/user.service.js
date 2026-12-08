@@ -203,7 +203,7 @@ const normalizeImagePosition = (position = {}) => ({
 const normalizeImageZoom = (zoom) => Math.min(2.5, Math.max(1, Number(zoom) || 1));
 
 // Người dùng chỉ cập nhật được hồ sơ và vị trí hiển thị ảnh của chính họ.
-const updateOwnProfile = async (userId, { username, email, fullName, phone, avatar, profileShowcaseImage, profileShowcaseImageToRemove, profileShowcaseImages, avatarPosition, coverPosition, avatarZoom, coverZoom }) => {
+const updateOwnProfile = async (userId, { username, email, fullName, phone, avatar, coverImage, profileShowcaseImage, profileShowcaseImageToRemove, profileShowcaseImages, avatarPosition, coverPosition, avatarZoom, coverZoom }) => {
   const user = await User.findById(userId);
 
   if (!user) {
@@ -238,6 +238,16 @@ const updateOwnProfile = async (userId, { username, email, fullName, phone, avat
 
   if (fullName !== undefined) user.fullName = fullName.trim();
   if (phone !== undefined) user.phone = phone.trim();
+  if (coverImage !== undefined) {
+    const value = String(coverImage).trim();
+    if (value.length > 2048) throw new Error("Link ảnh bìa quá dài");
+    let parsed;
+    try { parsed = new URL(value); } catch { throw new Error("Link ảnh bìa không hợp lệ"); }
+    if (!["http:", "https:"].includes(parsed.protocol)) throw new Error("Chỉ hỗ trợ link http hoặc https");
+    user.coverImage = parsed.href;
+    user.coverPosition = { x: 50, y: 50 };
+    user.coverZoom = 1;
+  }
   if (avatar !== undefined) {
     const normalizedAvatar = String(avatar).trim();
 

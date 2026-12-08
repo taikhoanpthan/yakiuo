@@ -175,7 +175,7 @@ const InventoryModal = ({ open, onClose, onSuccess, editingItem = null }) => {
           {!isEdit && (
           <Col xs={24} sm={12}>
             <Form.Item
-              label="Số lượng ban đầu"
+              label="Số lượng hiện tại"
               name="quantity"
               rules={[
                 { required: true, message: "Vui lòng nhập số lượng" },

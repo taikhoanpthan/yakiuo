@@ -38,3 +38,11 @@ const uploadVideo = multer({
 
 module.exports = upload;
 module.exports.uploadVideo = uploadVideo;
+module.exports.uploadCover = multer({
+  storage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith("image/") || ["video/mp4", "video/quicktime", "video/webm"].includes(file.mimetype)) return cb(null, true);
+    return cb(new Error("Chỉ hỗ trợ ảnh hoặc video MP4, MOV, WebM"), false);
+  },
+  limits: { fileSize: 30 * 1024 * 1024 },
+});

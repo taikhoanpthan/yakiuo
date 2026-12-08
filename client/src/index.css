@@ -573,6 +573,51 @@ button:focus-visible,
 :root[data-theme="dark"] .commission-gg-card .yakiuo-small-icon { background: #263956; color: #b9c8df; }
 :root[data-theme="dark"] .commission-gg-count { color: #b9c8df !important; }
 
+/* Match profile and task details to the warm dark palette used by the app. */
+:root[data-theme="dark"] .yakiuo-profile-header { background: #302822 !important; border-color: #55463b !important; }
+:root[data-theme="dark"] .yakiuo-intro-role { background: #473a30 !important; color: #f2e5d7 !important; }
+:root[data-theme="dark"] .yakiuo-cover-camera,
+:root[data-theme="dark"] .yakiuo-cover-adjust,
+:root[data-theme="dark"] .yakiuo-cover-url { background: rgba(49, 39, 32, .94) !important; border-color: #665144 !important; color: #f4e7da !important; }
+:root[data-theme="dark"] .commission-toolbar,
+:root[data-theme="dark"] .commission-stat-card,
+:root[data-theme="dark"] .commission-total-card,
+:root[data-theme="dark"] .commission-gg-card,
+:root[data-theme="dark"] .commission-entry-form,
+:root[data-theme="dark"] .commission-history-item--pending { background: #382e28 !important; border-color: #59483c !important; }
+:root[data-theme="dark"] .commission-panel .bg-slate-100,
+:root[data-theme="dark"] .commission-gg-card .yakiuo-small-icon { background: #514137 !important; color: #ead7c4 !important; }
+:root[data-theme="dark"] .todo-detail-modal .ant-modal-content,
+:root[data-theme="dark"] .todo-detail-modal .ant-modal-header,
+:root[data-theme="dark"] .todo-detail-modal .ant-modal-footer { background: #30241d !important; border-color: #59473a !important; }
+:root[data-theme="dark"] .todo-detail-modal .bg-slate-50 { background: #40332b !important; }
+:root[data-theme="dark"] .todo-detail-modal .text-slate-800 { color: #f4ebe1 !important; }
+:root[data-theme="dark"] .todo-detail-modal .text-slate-700 { color: #dfd1c3 !important; }
+:root[data-theme="dark"] .todo-detail-modal .text-slate-400 { color: #bba99a !important; }
+
+:root[data-theme="dark"] .todo-item--pending { background: #382e28 !important; border-color: #59483c !important; }
+:root[data-theme="dark"] .todo-item--pending:hover { background: #45372e !important; border-color: #80634c !important; }
+:root[data-theme="dark"] .todo-item--completed { background: #302b25 !important; border-color: #50483c !important; }
+:root[data-theme="dark"] .todo-status-filter .ant-select-selector,
+:root[data-theme="dark"] .feedback-current-date { background: #40332b !important; border-color: #655044 !important; color: #eadbcc !important; }
+:root[data-theme="dark"] .erp-feedback-form-modal .ant-modal-content,
+:root[data-theme="dark"] .erp-feedback-form-modal .ant-modal-header,
+:root[data-theme="dark"] .erp-feedback-form-modal .ant-modal-footer,
+:root[data-theme="dark"] .user-modal .ant-modal-content,
+:root[data-theme="dark"] .user-modal .ant-modal-header { background: #30241d !important; border-color: #59473a !important; }
+:root[data-theme="dark"] .users-page .ant-table,
+:root[data-theme="dark"] .users-page .ant-table-container,
+:root[data-theme="dark"] .users-page .ant-table-tbody > tr > td { background: #302822 !important; border-color: #504238 !important; }
+:root[data-theme="dark"] .users-page .ant-table-thead > tr > th { background: #433930 !important; color: #eadbcc !important; border-color: #594b40 !important; }
+:root[data-theme="dark"] .users-page .ant-table-tbody > tr:hover > td { background: #40362f !important; }
+:root[data-theme="dark"] .employee-detail-page .employee-detail-header,
+:root[data-theme="dark"] .employee-detail-page .bg-white { background: #302822 !important; }
+:root[data-theme="dark"] .employee-detail-page .bg-slate-50,
+:root[data-theme="dark"] .employee-detail-page .bg-slate-100 { background: #40332b !important; }
+:root[data-theme="dark"] .employee-detail-page .bg-slate-200 { background: #55463a !important; }
+:root[data-theme="dark"] .employee-detail-page .border-slate-200,
+:root[data-theme="dark"] .employee-detail-page .border-slate-100 { border-color: #59483c !important; }
+
 /* Thùng rác trong hồ sơ dùng các utility màu sáng cố định. */
 :root[data-theme="dark"] .yakiuo-social-card .yakiuo-card-title { color: #edf3ff; }
 :root[data-theme="dark"] .yakiuo-social-card .text-slate-500 { color: #b9c8df !important; }
@@ -1700,6 +1745,9 @@ button:focus-visible,
   border: none !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
+
+.yakiuo-cover-url { position: absolute !important; z-index: 20; right: 260px; bottom: 20px; }
+@media (max-width: 991px) { .yakiuo-cover-url { right: 12px; bottom: 52px; } }
 
 .yakiuo-admin-cover {
   height: min(48vw, 480px);

@@ -24,7 +24,6 @@ import {
   CheckCircleOutlined,
   EditOutlined,
   MinusOutlined,
-  FileTextOutlined,
   FilePdfOutlined,
 } from "@ant-design/icons";
 import dayjs from "dayjs";
@@ -41,6 +40,7 @@ import UserAvatar from "../../components/common/UserAvatar";
 import HamsterLoader from "../../components/common/HamsterLoader";
 import { onInventoryChanged } from "../../services/socket";
 import { usePermissions } from "../../hooks/usePermissions";
+import { queryClient } from "../../lib/queryClient";
 import "./Inventory.css";
 
 const NO_IMAGE_PLACEHOLDER =
@@ -59,22 +59,24 @@ const Inventory = () => {
   const canUpdateInventory = can("inventory.update");
   const canDeleteInventory = can("inventory.delete");
   const isAdmin = user?.role === "admin";
+  const defaultCacheKey = ["inventory", user?._id, 1, 10, "", "all", dayjs().format("YYYY-MM"), "createdAt-desc"];
+  const cachedInitial = queryClient.getQueryData(defaultCacheKey);
 
   const [loading, setLoading] = useState(false);
-  const [items, setItems] = useState([]);
-  const [stats, setStats] = useState({
+  const [items, setItems] = useState(() => cachedInitial?.items || []);
+  const [stats, setStats] = useState(() => cachedInitial?.stats || ({
     totalItems: 0,
     totalQuantity: 0,
     lowStockCount: 0,
     outOfStockCount: 0,
     inStockCount: 0,
-  });
-  const [pagination, setPagination] = useState({
+  }));
+  const [pagination, setPagination] = useState(() => cachedInitial?.pagination || ({
     page: 1,
     limit: 10,
     total: 0,
     totalPages: 1,
-  });
+  }));
 
   // Filter & Search states
   const [search, setSearch] = useState("");
@@ -106,6 +108,13 @@ const Inventory = () => {
         setLoading(true);
         const [sortBy, sortOrder] = sortOption.split("-");
         const currentPage = pageOverride ?? pagination.page;
+        const cacheKey = ["inventory", user?._id, currentPage, pagination.limit, search, selectedStatus, selectedMonth, sortOption];
+        const cached = queryClient.getQueryData(cacheKey);
+        if (cached) {
+          setItems(cached.items || []);
+          setStats(cached.stats);
+          setPagination(cached.pagination);
+        }
 
         const res = await getInventory({
           page: currentPage,
@@ -118,6 +127,7 @@ const Inventory = () => {
         });
 
         if (res.success && res.data) {
+          queryClient.setQueryData(cacheKey, res.data);
           setItems(res.data.items || []);
           setStats(
             res.data.stats || {
@@ -144,7 +154,7 @@ const Inventory = () => {
         setLoading(false);
       }
     },
-    [pagination.page, pagination.limit, search, selectedStatus, sortOption, selectedMonth],
+    [pagination.page, pagination.limit, search, selectedStatus, sortOption, selectedMonth, user?._id],
   );
 
   useEffect(() => {
@@ -297,13 +307,6 @@ const Inventory = () => {
       ),
     },
     {
-      title: <span style={{ whiteSpace: "nowrap" }}>Số lượng ban đầu</span>,
-      dataIndex: "initialQuantity",
-      key: "initialQuantity",
-      width: 130,
-      render: (qty, record) => <span className="inventory-item-qty">{qty ?? record.quantity} {record.unit || "cái"}</span>,
-    },
-    {
       title: <span style={{ whiteSpace: "nowrap" }}>Số lượng hiện tại</span>,
       dataIndex: "quantity",
       key: "quantity",
@@ -335,22 +338,6 @@ const Inventory = () => {
           &le; {minQty ?? 5} {" "}
           <span className="font-sans font-normal">{record?.unit || "cái"}</span>
         </span>
-      ),
-    },
-    {
-      title: <span style={{ whiteSpace: "nowrap" }}>Ghi chú kiểm kê</span>,
-      dataIndex: "notes",
-      key: "notes",
-      width: 200,
-      render: (notes) => (
-        notes ? (
-          <div className="inventory-notes-box" title={notes}>
-            <FileTextOutlined style={{ color: "#875b35", fontSize: 13, marginTop: 2, flexShrink: 0 }} />
-            <span className="inventory-notes-text">{notes}</span>
-          </div>
-        ) : (
-          <span className="text-slate-300 dark:text-neutral-600 text-xs">—</span>
-        )
       ),
     },
     {
@@ -581,7 +568,7 @@ const Inventory = () => {
               columns={columns}
               dataSource={items}
               rowKey="_id"
-              loading={loading}
+              loading={loading && items.length === 0}
               pagination={false}
               size={isMobile ? "small" : "middle"}
               tableLayout="fixed"

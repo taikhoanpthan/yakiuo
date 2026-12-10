@@ -218,6 +218,7 @@ const FeedbackTable = ({
               <Button
                 type="text"
                 icon={<EyeOutlined />}
+                aria-label="Xem feedback"
                 onClick={() => onView(record)}
               />
             </Tooltip>
@@ -229,6 +230,7 @@ const FeedbackTable = ({
               <Button
                 type="text"
                 icon={<EditOutlined />}
+                aria-label="Chỉnh sửa feedback"
                 onClick={() => onEdit(record)}
               />
             </Tooltip>
@@ -250,6 +252,7 @@ const FeedbackTable = ({
                 danger
                 type="text"
                 icon={<DeleteOutlined />}
+                aria-label="Xóa feedback"
                 loading={deletingId === record._id}
               />
             </Popconfirm>

@@ -400,10 +400,7 @@ const EmployeeDetail = ({ user, onBack }) => {
             relative
             h-48
             overflow-hidden
-            bg-gradient-to-br
-            from-[#1877f2]
-            via-[#3b82f6]
-            to-[#8b5cf6]
+            employee-detail-cover
             sm:h-64
             lg:h-72
           "
@@ -866,9 +863,7 @@ const EmployeeDetail = ({ user, onBack }) => {
                 <div
                   className="
                     rounded-2xl
-                    bg-gradient-to-br
-                    from-[#1877f2]
-                    to-[#4895ff]
+                    employee-detail-total
                     p-4
                     text-white
                     shadow-sm

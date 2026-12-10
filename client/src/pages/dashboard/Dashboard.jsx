@@ -118,7 +118,7 @@ const Dashboard = () => {
     }] : []),
     ...dashboardImages.map((schedule, index) => ({
       src: schedule.imageUrl,
-      // alt: `Ảnh trình chiếu ${index + 1}`,
+      alt: `Ảnh trình chiếu ${index + 1}`,
       // title: `Ảnh trình chiếu ${index + 1}`,
       description: schedule.updatedAt
         ? `Cập nhật ${dayjs(schedule.updatedAt).format("DD/MM/YYYY HH:mm")}`
@@ -243,7 +243,7 @@ const Dashboard = () => {
   {/* CONTENT */}
 
   <div className="erp-dashboard-slider bg-slate-50 p-4 md:p-6">
-    <h3 className="mb-3 text-base font-bold text-slate-800">Coi cái này đi</h3>
+    <h3 className="mb-3 text-base font-bold text-slate-800">Hình ảnh và lịch làm việc</h3>
     <Carousel autoplay autoplaySpeed={4200} effect="fade" pauseOnHover className="erp-dashboard-slider-carousel">
       {dashboardSlides.map((slide) => (
         <div key={slide.src}>

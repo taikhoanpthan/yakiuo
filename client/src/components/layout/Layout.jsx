@@ -134,6 +134,8 @@ const Layout = () => {
   const [collapsed, setCollapsed] = useState(false);
 
   const [isMobile, setIsMobile] = useState(false);
+  const [isTablet, setIsTablet] = useState(false);
+  const [tabletMenuOpen, setTabletMenuOpen] = useState(false);
 
   const [notifications, setNotifications] = useState([]);
   const [notificationCount, setNotificationCount] = useState(0);
@@ -292,24 +294,12 @@ const Layout = () => {
     if (permissions.includes("notifications.read")) {
       keys.push("/notifications");
     }
+    if (user?.role === "admin") keys.push("/admin/late-feedbacks");
 
     return keys
       .map((key) => menuItems.find((item) => item.key === key))
       .filter(Boolean);
   }, [features.caro, features.chess, features.cfs, menuItems, permissions, user?.role]);
-
-  const mobileTaskbarItems = useMemo(
-    () => [
-      ...mobileMenuItems,
-      {
-        key: "/profile",
-        label: "Tôi",
-        shortLabel: "Tôi",
-        user,
-      },
-    ],
-    [mobileMenuItems, user],
-  );
 
   // ===================================================
   // NAVIGATION
@@ -600,7 +590,8 @@ const Layout = () => {
   // ===================================================
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 991px)");
+    const mediaQuery = window.matchMedia("(max-width: 599px)");
+    const tabletQuery = window.matchMedia("(min-width: 600px) and (max-width: 1179px)");
 
     const handleChange = (event) => {
       setIsMobile(event.matches);
@@ -610,12 +601,16 @@ const Layout = () => {
       }
     };
 
+    const updateTablet = () => setIsTablet(tabletQuery.matches);
     setIsMobile(mediaQuery.matches);
+    updateTablet();
 
     mediaQuery.addEventListener("change", handleChange);
+    tabletQuery.addEventListener("change", updateTablet);
 
     return () => {
       mediaQuery.removeEventListener("change", handleChange);
+      tabletQuery.removeEventListener("change", updateTablet);
     };
   }, []);
 
@@ -866,7 +861,7 @@ const Layout = () => {
 
   const renderNav = () => (
     <DesktopSidebar
-      collapsed={collapsed}
+      collapsed={isTablet || collapsed}
       items={menuItems}
       pathname={location.pathname}
       onNavigate={handleNavigate}
@@ -885,7 +880,7 @@ const Layout = () => {
 
     return (
       <MobileTaskbar
-        items={mobileTaskbarItems}
+        items={mobileMenuItems}
         pathname={location.pathname}
         onNavigate={handleNavigate}
       />
@@ -919,18 +914,10 @@ const Layout = () => {
 
         <Sider
           className="erp-sider"
-          collapsed={collapsed}
+          collapsed={isTablet || collapsed}
           collapsedWidth={76}
           width={264}
           trigger={null}
-          breakpoint="lg"
-          onBreakpoint={(broken) => {
-            setIsMobile(broken);
-
-            if (broken) {
-              setCollapsed(false);
-            }
-          }}
           style={{
             height: "100dvh",
             maxHeight: "100dvh",
@@ -973,7 +960,15 @@ const Layout = () => {
             }}
           >
             <Space size={12}>
-              {!isMobile && (
+              {isTablet && (
+                <>
+                  <Button type="text" className="erp-menu-button" aria-label="Mở thanh điều hướng" icon={<MenuUnfoldOutlined />} onClick={() => setTabletMenuOpen(true)} />
+                  <Drawer title="Điều hướng" placement="left" open={tabletMenuOpen} onClose={() => setTabletMenuOpen(false)} width={280} styles={{ body: { padding: 0 } }}>
+                    <DesktopSidebar collapsed={false} items={menuItems} pathname={location.pathname} onNavigate={(path) => { setTabletMenuOpen(false); handleNavigate(path); }} onLogout={handleLogout} />
+                  </Drawer>
+                </>
+              )}
+              {!isMobile && !isTablet && (
                 <Button
                   type="text"
                   className="erp-menu-button"

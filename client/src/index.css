@@ -2823,7 +2823,7 @@ img.schedule-image-manager-preview {
 
     bottom: max(4px, env(safe-area-inset-bottom));
 
-    z-index: 9999;
+    z-index: 100;
 
     width: auto;
     height: 54px;
@@ -3681,3 +3681,113 @@ body {
   :root[data-theme="dark"] .erp-mobile-task-item.is-active { color: #f0c79f !important; }
   :root[data-theme="dark"] .erp-mobile-task-active { background: #b9845c !important; }
 }
+
+/* Shared visual foundations for operational screens. */
+:root {
+  --erp-bg: #f7f5f1;
+  --erp-card: #ffffff;
+  --erp-primary: #7a5236;
+  --erp-text: #27231f;
+  --erp-accent: #b88757;
+  --erp-success: #3e765f;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+body { background: var(--erp-bg); }
+.erp-user-avatar { animation: none !important; background-image: none !important; border-color: var(--erp-border) !important; }
+.ant-table { font-variant-numeric: tabular-nums; }
+.erp-nav-item, .erp-logout, .erp-mobile-task-item { min-height: 44px; }
+.ant-btn:focus-visible, .erp-nav-item:focus-visible, .erp-mobile-task-item:focus-visible { outline: 3px solid var(--erp-accent); outline-offset: 2px; }
+.erp-mobile-task-item:focus-visible { border-radius: 999px; outline-offset: -3px; }
+@media (max-width: 991px) {
+  .erp-mobile-taskbar { backdrop-filter: none; }
+}
+
+/* Tablet keeps navigation visible while leaving room for operational content. */
+@media (min-width: 600px) and (max-width: 991px) {
+  .erp-sider { display: block !important; }
+  .erp-content { padding-bottom: 0 !important; }
+}
+.erp-dashboard-hero { background: var(--erp-card) !important; border: 1px solid var(--erp-border); border-radius: 12px !important; box-shadow: none !important; }
+.erp-dashboard-hero > .pointer-events-none { display: none; }
+.erp-schedule-card, .erp-table-card, .erp-section-card { border-radius: 12px !important; }
+.ant-modal-content { border-radius: 12px !important; }
+@media (max-width: 599px) {
+  .ant-modal { max-width: calc(100vw - 24px); }
+  .erp-mobile-task-item { min-width: 44px; }
+}
+.ant-drawer-body > .erp-sidebar-content { background: var(--erp-sidebar); }
+
+/* Ant Design 6 renders confirmation dialogs in .ant-modal-container. */
+:root[data-theme="dark"] .ant-modal-confirm .ant-modal-container {
+  background: var(--erp-card);
+  color: var(--erp-text);
+}
+:root[data-theme="dark"] .ant-modal-confirm .ant-modal-confirm-title,
+:root[data-theme="dark"] .ant-modal-confirm .ant-modal-confirm-content,
+:root[data-theme="dark"] .ant-input-number-input { color: var(--erp-text) !important; }
+:root[data-theme="dark"] .ant-modal-confirm .ant-btn-default {
+  background: #342d28;
+  border-color: #78695d;
+  color: #f3eae2;
+}
+:root[data-theme="dark"] input::placeholder,
+:root[data-theme="dark"] textarea::placeholder { color: #bba999 !important; opacity: 1; }
+:root[data-theme="dark"] .ant-select-content:not(.ant-select-content-has-value) { color: #bba999; }
+:root[data-theme="dark"] .ant-select-placeholder { color: #bba999 !important; }
+:root[data-theme="dark"] .erp-feedback-form-modal .bg-purple-50\/60 {
+  background: #3d3043;
+  border-color: #65526b;
+}
+:root[data-theme="dark"] .erp-feedback-form-modal .text-purple-700 { color: #e0c4e8; }
+
+:root[data-theme="dark"] .erp-schedule-card {
+  background: var(--erp-card) !important;
+  border-color: var(--erp-border) !important;
+}
+:root[data-theme="dark"] .erp-schedule-card .bg-slate-50,
+:root[data-theme="dark"] .erp-schedule-card .bg-white { background: #302923 !important; }
+:root[data-theme="dark"] .notifications-editor-modal h2 { color: var(--erp-text) !important; }
+:root[data-theme="dark"] .ant-modal p.text-slate-500 { color: var(--erp-muted) !important; }
+:root[data-theme="dark"] .ant-modal .ant-modal-header { background: transparent !important; }
+:root[data-theme="dark"] .erp-feedback-form-modal .ant-modal-footer,
+:root[data-theme="dark"] .todo-detail-modal .ant-modal-footer,
+:root[data-theme="dark"] .yakiuo-image-adjust-modal .ant-modal-footer {
+  background: #33271f !important;
+  border-color: var(--erp-border) !important;
+}
+:root[data-theme="dark"] .erp-feedback-view-modal .ant-modal-footer {
+  background: var(--erp-card) !important;
+  border-color: var(--erp-border) !important;
+}
+@media (max-width: 1180px) {
+  .yakiuo-profile-grid { display: flex; flex-direction: column; }
+  .yakiuo-profile-left, .yakiuo-profile-right { width: 100%; }
+}
+.commission-gg-card .ant-picker { min-width: 140px; }
+.commission-gg-card .ant-card-body > .sm\:flex-row { flex-wrap: wrap; }
+:root[data-theme="dark"] .erp-mobile-notification-drawer .ant-drawer-header {
+  background: var(--erp-card) !important;
+  border-color: var(--erp-border) !important;
+}
+:root[data-theme="dark"] .erp-notification-panel-item {
+  background: #3a302a;
+  border-color: var(--erp-border);
+}
+:root[data-theme="dark"] .erp-notification-panel-item:hover { background: #473b33; border-color: #78695d; }
+@media (max-width: 575px) {
+  .inventory-responsive-modal .ant-row { margin-inline: 0 !important; }
+}
+
+/* Use the same neutral accent for operational surfaces in both themes. */
+.erp-schedule-card .bg-purple-50 { background: #f3eae1 !important; }
+.erp-schedule-card .text-purple-600 { color: #765037 !important; }
+:root[data-theme="dark"] .erp-schedule-card .bg-purple-50 { background: #514137 !important; }
+:root[data-theme="dark"] .erp-schedule-card .text-purple-600 { color: #f0d6bd !important; }
+:root[data-theme="dark"] .ant-btn-primary:not(.ant-btn-dangerous):not(:disabled) { color: #211914 !important; }
+:root[data-theme="dark"] .ant-btn-primary.ant-btn-dangerous:not(:disabled) { background: #a53e37 !important; color: #fff !important; }
+.employee-detail-cover { background: #8b7665; }
+.employee-detail-cover .bg-cyan-300\/20,
+.employee-detail-cover .bg-white\/15 { display: none; }
+.employee-detail-total { background: #76543d; }
+:root[data-theme="dark"] .employee-detail-cover { background: #51443a; }
+:root[data-theme="dark"] .employee-detail-total { background: #76543d; }

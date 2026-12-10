@@ -1,0 +1,33 @@
+[    5563ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:5173/node_modules/.vite/deps/client-D7iE-1iw.js?v=f4121d8c:15805
+[    6434ms] [LOG] 🔄 AUTH INITIALIZE @ http://127.0.0.1:5173/src/store/AuthContext.jsx:196
+[    6436ms] [LOG] ⚪ NO ACCESS TOKEN @ http://127.0.0.1:5173/src/store/AuthContext.jsx:202
+[    6444ms] [LOG] 🔄 AUTH INITIALIZE @ http://127.0.0.1:5173/src/store/AuthContext.jsx:196
+[    6445ms] [LOG] ⚪ NO ACCESS TOKEN @ http://127.0.0.1:5173/src/store/AuthContext.jsx:202
+[    6661ms] [INFO] Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner. @ http://127.0.0.1:5173/login:1
+[    7318ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:4000/api/auth/login-users' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:5173/login:1
+[    7323ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:4000/api/auth/login-users:1
+[    7328ms] [ERROR] Access to XMLHttpRequest at 'http://localhost:4000/api/auth/login-users' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://127.0.0.1:5173/login:1
+[    7329ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:4000/api/auth/login-users:1
+[    7341ms] [ERROR] Warning: [antd: Alert] `message` is deprecated. Please use `title` instead. @ http://127.0.0.1:5173/@vite/client:299
+[   68350ms] [WARNING] Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://www.google.com'). @ https://www.youtube.com/s/player/98ec7f09/www-widgetapi.vflset/www-widgetapi.js:164
+[   69489ms] [WARNING] The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127 @ :1
+[   78202ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/client-D7iE-1iw.js?v=f40dc5bf:15805
+[   78453ms] [LOG] 🔄 AUTH INITIALIZE @ http://localhost:5173/src/store/AuthContext.jsx:196
+[   78454ms] [LOG] ⚪ NO ACCESS TOKEN @ http://localhost:5173/src/store/AuthContext.jsx:202
+[   78456ms] [LOG] 🔄 AUTH INITIALIZE @ http://localhost:5173/src/store/AuthContext.jsx:196
+[   78456ms] [LOG] ⚪ NO ACCESS TOKEN @ http://localhost:5173/src/store/AuthContext.jsx:202
+[   78499ms] [INFO] Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner. @ http://localhost:5173/login:1
+[   85266ms] [LOG] 🔐 AUTH LOGIN: Myy @ http://localhost:5173/src/store/AuthContext.jsx:45
+[   85807ms] [LOG] 🟢 AUTH START PRESENCE: 6a8fec37862d298ce6ee8bfd @ http://localhost:5173/src/store/AuthContext.jsx:332
+[   85808ms] [LOG] 🔌 CREATE SOCKET: http://localhost:4000 @ http://localhost:5173/src/services/socket.js:5
+[   85809ms] [LOG] 🔌 CONNECT SOCKET FOR USER: 6a8fec37862d298ce6ee8bfd @ http://localhost:5173/src/services/socket.js:5
+[   85905ms] [LOG] ================================= @ http://localhost:5173/src/services/socket.js:5
+[   85905ms] [LOG] 🟢 SOCKET CONNECTED: rf8d2IGGzs9z9S3-AAAE @ http://localhost:5173/src/services/socket.js:5
+[   85906ms] [LOG] 👤 CURRENT USER: 6a8fec37862d298ce6ee8bfd @ http://localhost:5173/src/services/socket.js:5
+[   85906ms] [LOG] ================================= @ http://localhost:5173/src/services/socket.js:5
+[   85906ms] [LOG] 📤 JOIN PRESENCE AFTER CONNECT: 6a8fec37862d298ce6ee8bfd @ http://localhost:5173/src/services/socket.js:5
+[   85952ms] [LOG] ✅ AUTH LOGIN SUCCESS: 6a8fec37862d298ce6ee8bfd @ http://localhost:5173/src/store/AuthContext.jsx:90
+[   85953ms] [ERROR] Warning: [antd: message] Static function can not consume context like dynamic theme. Please use 'App' component instead. @ http://localhost:5173/node_modules/.vite/deps/antd.js?v=3361d328:1268
+[   86416ms] [ERROR] Warning: [antd: Notification] `message` is deprecated. Please use `title` instead. @ http://localhost:5173/node_modules/.vite/deps/antd.js?v=3361d328:1268
+[   86748ms] [ERROR] Warning: [antd: Card] `bordered` is deprecated. Please use `variant` instead. @ http://localhost:5173/node_modules/.vite/deps/antd.js?v=3361d328:1268
+[   86768ms] [ERROR] Warning: [antd: Image] `mask` used as ReactNode is deprecated. Please use `cover` instead. @ http://localhost:5173/node_modules/.vite/deps/antd.js?v=3361d328:1268

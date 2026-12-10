@@ -18,6 +18,7 @@ const DesktopSidebar = ({ collapsed, items, pathname, onNavigate, onLogout }) =>
             <button
               type="button"
               className={`erp-nav-item ${active ? "is-active" : ""}`}
+              aria-label={collapsed ? item.label : undefined}
               onClick={() => onNavigate(item.key)}
               aria-current={active ? "page" : undefined}
             >
